@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二分検索表の作り方 — Kindle本サポート</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.75;color:#111;background:#fff}
+a{color:#0645ad}h1{font-size:26px}h2{border-bottom:2px solid #111;padding-bottom:4px;margin-top:32px}
+.note{background:#f4f4f4;border:1px solid #bbb;padding:12px 16px;border-radius:8px}
+.key{border:1px solid #666;padding:12px 18px;background:#fff}.key ol{line-height:1.9}
+.chk{list-style:none;padding-left:0}.chk li{margin:6px 0}.chk li::before{content:"☐ "}
+footer{margin-top:48px;font-size:13px;color:#333;border-top:1px solid #999;padding-top:12px}
+@media print{a{color:#000;text-decoration:none}body{margin:10mm auto}}</style></head>
+<body>
+<p><a href="../index.html">← サポートトップ</a></p>
+<h1>二分検索表の作り方と留意点</h1>
+<p>あるグループ（例：身近な淡水魚、昆虫）の検索表を作るときの留意点と、簡易的な二分検索表の例を示します。</p>
+
+<h2>1. 検索表作成の留意点</h2>
+<ul class="chk">
+<li>対象範囲を明示した（地域、季節、生活史段階、含める種と含めない種）</li>
+<li>形質は観察者がその場で確認できるものを選んだ（解剖・顕微鏡が必要な形質は後段に回す）</li>
+<li>各分岐は「ある／ない」のように排他的で、どちらか一方に必ず進める</li>
+<li>連続量（大きさ等）は閾値と測定方法を書き、境界付近の扱いを示した</li>
+<li>雌雄・幼体・季節で変わる形質は、その条件を分岐文に含めた</li>
+<li>色だけに頼らない（個体変異・褪色・光条件で変わるため、形と組み合わせる）</li>
+<li>よくある種・間違えやすい種を早い段階で分け、希少種は「専門家確認」へ誘導した</li>
+<li>各到達点に「確からしさ」と、似た種との区別点、写真の撮り方を付けた</li>
+<li>既知の標本・写真で検索表をテストし、誤同定した分岐を直した</li>
+<li>版と更新日を書き、分類の変更があったら改訂する運用にした</li>
+</ul>
+
+<h2>2. 簡易二分検索表の例（身近な淡水魚・簡略版）</h2>
+<p class="note">これは学習用の簡略版です。対象は日本の里山・水田水路で見かける代表的な魚の一部のみで、亜種・地域個体群・幼魚・外来種の一部は含みません。同定の確定には図鑑と専門家の確認を使ってください。</p>
+<div class="key">
+<ol>
+<li>口のまわりにひげがある → 2へ ／ ひげがない → 3へ</li>
+<li>ひげは1対で短い → フナ類（ギンブナ等） ／ ひげが2対ある → コイ</li>
+<li>体が細長く、口が下向きで、底近くを泳ぐ → 4へ ／ 体は側扁し、中層〜表層を泳ぐ → 5へ</li>
+<li>体に斑紋があり、口のまわりに短いひげが複数ある → ドジョウ ／ 体は細長く、吸盤状の腹びれで石に付く → ヨシノボリ類</li>
+<li>体長が小さく（成魚で約4cm以下）、背びれが体の後方にある → メダカ類 ／ それより大きい → 6へ</li>
+<li>体側に太い縦帯があり、口が小さい → モツゴ ／ 縦帯は細いか不明瞭 → 7へ</li>
+<li>尾びれの付け根に黒斑があり、体は銀白色 → オイカワ（雌・若魚）など ／ 判別がつかない → 写真を撮り、専門家確認へ</li>
+</ol>
+</div>
+<p>使い方：1から順に、観察した個体に当てはまる方を選んで進みます。途中で迷ったら、その分岐の形質を写真に撮り、「分類群まで」の同定として記録します。無理に種名まで決めないことが、記録の信頼性を守ります。</p>
+
+<h2>3. テストと改訂</h2>
+<ul>
+<li>答えが分かっている写真10枚以上で試し、正答率と迷った分岐を記録します。</li>
+<li>誤同定は検索表の欠陥として扱い、分岐文・図・閾値を直して版を上げます。</li>
+<li>テストの自動化は<a href="../methods/test-code-and-learning.html">テストコードと学ぶべき事柄</a>を参照してください。</li>
+</ul>
+
+<footer><p>AI開示：生成AI（Muse, Meta AI）の支援を受けて作成し、著者が確認しています。簡易検索表は学習用であり、分類の正本ではありません。</p></footer>
+</body></html>
