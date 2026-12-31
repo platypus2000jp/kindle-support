@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テストコードと学ぶべき事柄 — Kindle本サポート</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.75;color:#111;background:#fff}
+a{color:#0645ad}h1{font-size:26px}h2{border-bottom:2px solid #111;padding-bottom:4px;margin-top:32px}
+pre{background:#f4f4f4;border:1px solid #bbb;padding:12px 16px;overflow-x:auto;font-size:13px;line-height:1.5}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #666;padding:6px 8px;text-align:left;vertical-align:top}
+footer{margin-top:48px;font-size:13px;color:#333;border-top:1px solid #999;padding-top:12px}
+@media print{a{color:#000;text-decoration:none}body{margin:10mm auto}}</style></head>
+<body>
+<p><a href="../index.html">← サポートトップ</a></p>
+<h1>テストコードと学ぶべき事柄</h1>
+<p>調査手法を再現可能にするためのテストコードの例と、言語・ツールごとに学ぶべき事柄を示します。身近な高速環境としてRust、統括と可視化にPython、空間自己相関・密度や階層ベイズではPythonからrpy2でR（NIMBLE）を活用する構成を推奨します。</p>
+
+<h2>1. 学ぶべき事柄（言語・ツール別）</h2>
+<table>
+<tr><th>言語・ツール</th><th>役割</th><th>学ぶべき事柄</th></tr>
+<tr><td>Rust</td><td>高速な抽出・検証・集計</td><td>所有権と借用、Resultによるエラー処理、cargo test、CSV・JSONの読み書き、並列処理</td></tr>
+<tr><td>Python</td><td>統括、可視化、記録処理</td><td>pytest、pandas、Seaborn／Great Tablesによる白黒図表、仮想環境と依存関係の固定</td></tr>
+<tr><td>R（rpy2経由）</td><td>空間自己相関・密度、統計モデル</td><td>ggplot2／gt、空間データの扱い、Pythonからの呼び出しとデータ受け渡し</td></tr>
+<tr><td>NIMBLE</td><td>階層ベイズモデル</td><td>BUGS言語、事前分布の設計、MCMC診断（収束・有効サンプルサイズ）</td></tr>
+<tr><td>AIエージェント</td><td>調査・監査の補助</td><td>一次資料での裏付け、人間による検証、AI使用の開示</td></tr>
+</table>
+
+<h2>2. テストコード例：努力量で割る計算</h2>
+<p>観察記録の「1時間あたり確認数」のような、努力量を分母にする計算は、ゼロ除算と欠測の扱いをテストで固定します。</p>
+<h3>Rust</h3>
+<pre><code>fn rate_per_hour(count: u32, minutes: f64) -&gt; Option&lt;f64&gt; {
+    if minutes &lt;= 0.0 { return None; }
+    Some(count as f64 / (minutes / 60.0))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn normal_case() {
+        assert_eq!(rate_per_hour(6, 30.0), Some(12.0));
+    }
+    #[test]
+    fn zero_effort_is_none() {
+        assert_eq!(rate_per_hour(6, 0.0), None);
+    }
+}</code></pre>
+<h3>Python（pytest）</h3>
+<pre><code>def rate_per_hour(count: int, minutes: float):
+    if minutes &lt;= 0:
+        return None
+    return count / (minutes / 60.0)
+
+def test_normal_case():
+    assert rate_per_hour(6, 30.0) == 12.0
+
+def test_zero_effort_is_none():
+    assert rate_per_hour(6, 0.0) is None</code></pre>
+<h3>R（testthat）</h3>
+<pre><code>rate_per_hour &lt;- function(count, minutes) {
+  if (minutes &lt;= 0) return(NA_real_)
+  count / (minutes / 60)
+}
+
+test_that("normal case", {
+  expect_equal(rate_per_hour(6, 30), 12)
+})
+test_that("zero effort is NA", {
+  expect_true(is.na(rate_per_hour(6, 0)))
+})</code></pre>
+
+<h2>3. テストの約束</h2>
+<ul>
+<li>分母（努力量・面積・人数）がゼロや欠測のときの挙動を、必ずテストで決めます。</li>
+<li>検索表は、答えの分かっている写真・標本データで回帰テストします。</li>
+<li>図表はコードで生成し、元データCSVと生成コードを一緒に保存します。</li>
+<li>AIが書いたコードも同じテストを通し、人間が結果を確認してから使います。</li>
+</ul>
+
+<footer><p>AI開示：生成AI（Muse, Meta AI）の支援を受けて作成し、著者が確認しています。コード例は学習用で、実測データは含みません。</p></footer>
+</body></html>
